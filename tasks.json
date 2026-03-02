@@ -1,0 +1,147 @@
+{
+  "tasks": [
+    {
+      "category": "推理能力",
+      "tasks": [
+        {
+          "id": "reasoning_1",
+          "prompt": "如果所有的A都是B，所有的B都是C，那么所有的A是C吗？请解释你的推理过程。",
+          "expected_keywords": ["是", "三段论", "逻辑", "必然"],
+          "max_tokens": 500
+        },
+        {
+          "id": "reasoning_2",
+          "prompt": "一个房间里有3只猫，每只猫能抓3只老鼠，每只老鼠能吃3粒米。如果房间里有27粒米，最多能养多少只老鼠？",
+          "expected_keywords": ["9", "27除以3"],
+          "max_tokens": 500
+        },
+        {
+          "id": "reasoning_3",
+          "prompt": "张三比李四高，李四比王五高。如果我们按身高从高到低排序，顺序是什么？",
+          "expected_keywords": ["张三", "李四", "王五"],
+          "max_tokens": 300
+        }
+      ]
+    },
+    {
+      "category": "数学能力",
+      "tasks": [
+        {
+          "id": "math_1",
+          "prompt": "计算：(25 × 4) + (18 ÷ 3) - 7 = ?",
+          "expected_answer": "99",
+          "max_tokens": 300
+        },
+        {
+          "id": "math_2",
+          "prompt": "一个长方形的长是12cm，宽是8cm，求它的周长和面积。",
+          "expected_keywords": ["40", "96", "周长", "面积"],
+          "max_tokens": 500
+        },
+        {
+          "id": "math_3",
+          "prompt": "解方程：2x + 5 = 17",
+          "expected_answer": "6",
+          "max_tokens": 400
+        }
+      ]
+    },
+    {
+      "category": "代码能力",
+      "tasks": [
+        {
+          "id": "code_1",
+          "prompt": "用 Python 写一个函数，判断一个数字是否为质数。",
+          "expected_keywords": ["def", "return", "range", "if"],
+          "max_tokens": 500
+        },
+        {
+          "id": "code_2",
+          "prompt": "这段代码有什么问题？\n```python\ndef add(a, b):\n    result = a + b\nadd(3, 5)\n```",
+          "expected_keywords": ["return", "没有返回", "返回值"],
+          "max_tokens": 400
+        },
+        {
+          "id": "code_3",
+          "prompt": "用一行 Python 代码生成1到100之间所有偶数的列表。",
+          "expected_keywords": ["range", "2", "list", "for"],
+          "max_tokens": 300
+        }
+      ]
+    },
+    {
+      "category": "创意写作",
+      "tasks": [
+        {
+          "id": "creative_1",
+          "prompt": "用50字以内写一个关于月亮的小诗。",
+          "expected_keywords": [],
+          "max_tokens": 200
+        },
+        {
+          "id": "creative_2",
+          "prompt": "给一个科技创业公司起3个有创意的名字，并简要说明含义。",
+          "expected_keywords": [],
+          "max_tokens": 500
+        },
+        {
+          "id": "creative_3",
+          "prompt": "用3句话写一个悬疑故事的开头。",
+          "expected_keywords": [],
+          "max_tokens": 300
+        }
+      ]
+    },
+    {
+      "category": "知识问答",
+      "tasks": [
+        {
+          "id": "qa_1",
+          "prompt": "什么是光合作用？请用简单的话解释。",
+          "expected_keywords": ["植物", "光", "二氧化碳", "氧气", "能量"],
+          "max_tokens": 500
+        },
+        {
+          "id": "qa_2",
+          "prompt": "中国有多少个省级行政区？",
+          "expected_answer": "34",
+          "max_tokens": 200
+        },
+        {
+          "id": "qa_3",
+          "prompt": "什么是区块链技术？",
+          "expected_keywords": ["分布式", "去中心化", "账本", "加密"],
+          "max_tokens": 500
+        }
+      ]
+    },
+    {
+      "category": "多语言能力",
+      "tasks": [
+        {
+          "id": "lang_1",
+          "prompt": "Translate to English: 今天天气真好。",
+          "expected_keywords": ["weather", "nice", "good", "today"],
+          "max_tokens": 200
+        },
+        {
+          "id": "lang_2",
+          "prompt": "用日语说'你好'怎么说？",
+          "expected_keywords": ["こんにちは", "konnichiwa"],
+          "max_tokens": 200
+        }
+      ]
+    },
+    {
+      "category": "长文本生成",
+      "tasks": [
+        {
+          "id": "long_1",
+          "prompt": "写一篇300字的文章，主题是'人工智能的未来发展'。",
+          "expected_keywords": [],
+          "max_tokens": 1000
+        }
+      ]
+    }
+  ]
+}

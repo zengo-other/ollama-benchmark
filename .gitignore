@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# 结果文件
+results/
+test_results/
+*.json
+!tasks.json
+
+# 日志
+*.log
+
+# 临时文件
+test_tasks_temp.json
+monitor_*.json
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
