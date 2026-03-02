@@ -21,6 +21,14 @@ test_results/
 # 临时文件
 test_tasks_temp.json
 monitor_*.json
+benchmark.pid
+*.pid
+analysis_report.txt
+context_test.log
+context_full_test.log
+full_evaluation.log
+manual_benchmark.log
+realtime_benchmark.log
 
 # macOS
 .DS_Store
