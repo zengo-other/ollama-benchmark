@@ -21,6 +21,19 @@ class OllamaBenchmark:
 
         os.makedirs(output_dir, exist_ok=True)
 
+    def list_models(self) -> List[str]:
+        """从 Ollama 获取已安装的模型列表"""
+        try:
+            response = requests.get("http://localhost:11434/api/tags", timeout=10)
+            response.raise_for_status()
+            data = response.json()
+            models = [m["name"] for m in data.get("models", [])]
+            print(f"发现 {len(models)} 个模型: {', '.join(models)}")
+            return models
+        except Exception as e:
+            print(f"无法获取模型列表: {e}")
+            return []
+
     def load_tasks(self, tasks_file: str = "tasks.json") -> Dict:
         """加载测试任务"""
         with open(tasks_file, 'r', encoding='utf-8') as f:
@@ -278,11 +291,19 @@ def main():
 
     args = parser.parse_args()
 
-    # 默认模型列表
-    models = args.models or ["qwen3:8b", "qwen2.5:7b", "dolphin-mistral:latest"]
+    # 创建评估器（先用空列表，再获取模型）
+    benchmark = OllamaBenchmark([], args.output)
 
-    # 创建评估器
-    benchmark = OllamaBenchmark(models, args.output)
+    # 获取模型列表
+    if args.models:
+        models = args.models
+    else:
+        models = benchmark.list_models()
+        if not models:
+            print("未找到任何模型，请先用 `ollama pull` 下载模型或用 --models 指定")
+            return
+
+    benchmark.models = models
 
     # 运行评估
     benchmark.run_all_benchmarks()
